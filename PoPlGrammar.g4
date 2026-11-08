@@ -9,9 +9,6 @@ statment:
     ID evaluation expression
 ;
 
-ID:
-    [a-zA-Z_] [a-zA-Z_0-9]*
-;
 
 evaluation:
     '='
@@ -34,13 +31,18 @@ expression:
     | '(' expression ')'
 ;
 
-NUMBER:
-    '-'? [0-9]+ ('.' [0-9]+)?
-;
 
 BOOLEAN:
     'True'
     | 'False'
+;
+
+NUMBER:
+    '-'? [0-9]+ ('.' [0-9]+)?
+;
+
+ID:
+    [a-zA-Z_] [a-zA-Z_0-9]*
 ;
 
 WS:     //whitespace
