@@ -6,31 +6,32 @@ start:
 ;
 
 statment:
-    ID evaluation expression
+    ID EVALUATION expression
+    | ID EVALUATION list
 ;
-
-
-evaluation:
-    '='
-    | '+='
-    | '-='
-    | '*='
-    | '/='
-;
-
 
 expression:
     NUMBER
     | ID
     | BOOLEAN
-    | expression '*' expression
-    | expression '/' expression
-    | expression '+' expression
-    | expression '-' expression
-    | expression '%' expression
+    | STRING
+    | CHARACTER
+    | expression OPERATOR expression
     | '(' expression ')'
 ;
 
+list:
+    '[' listItem ']'
+;
+
+listItem:
+    listItem ',' listItem
+    | NUMBER
+    | ID
+    | BOOLEAN
+    | STRING
+    | CHARACTER
+;
 
 BOOLEAN:
     'True'
@@ -43,6 +44,30 @@ NUMBER:
 
 ID:
     [a-zA-Z_] [a-zA-Z_0-9]*
+;
+
+STRING:
+    '"'.*?'"'
+;
+
+CHARACTER:
+    '\''.'\''
+;
+
+EVALUATION:
+    '='
+    | '+='
+    | '-='
+    | '*='
+    | '/='
+;
+
+OPERATOR:
+    '*'
+    | '/'
+    | '+'
+    | '-'
+    | '%'
 ;
 
 WS:     //whitespace
