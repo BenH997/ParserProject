@@ -4,9 +4,9 @@
 Youre building a program that takes a source file containing Python-like code and determines whether that code follows the grammar rules we make
 *JUST TO CHECK THE STATMENTS ARE VALID*
 
-## Reloading the ANTLR Lexer's
+## Reloading the ANTLR Lexer's and Generating Lexer and Parser files
 ```
-antlr4 PoPLGrammar.g4
+antlr4 -Dlanguage=Python3 PoPLGrammar.g4
 ```
 
 # NOTES TO TEAM:

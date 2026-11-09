@@ -70,6 +70,7 @@ OPERATOR:
     | '%'
 ;
 
-WS:     //whitespace
+// whitespace
+WS:
     [ \t\r\n]+ -> skip
 ;

@@ -6,3 +6,7 @@ PoPLGrammar.tokens
 PoPLGrammarBaseListener.java
 PoPLGrammarListener.java
 PoPLGrammarParser.java
+PoPLGrammarLexer.py
+PoPLGrammarListener.py
+PoPLGrammarParser.py
+stringTree.txt
