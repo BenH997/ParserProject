@@ -7,7 +7,6 @@ start:
 
 statment:
     ID EVALUATION expression
-    | ID EVALUATION list
 ;
 
 expression:
@@ -18,11 +17,10 @@ expression:
     | CHARACTER
     | expression OPERATOR expression
     | '(' expression ')'
+    | '[' listItem ']'
+    | '[]'
 ;
 
-list:
-    '[' listItem ']'
-;
 
 listItem:
     listItem ',' listItem
