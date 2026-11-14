@@ -1,30 +1,44 @@
 grammar PoPLGrammar;
 
 start: 
-    statment+
+    statement+
     EOF
 ;
 
-statment:
+statement:
     ID EVALUATION expression
+    | if
 ;
 
 expression:
-    NUMBER
-    | ID
-    | BOOLEAN
-    | STRING
-    | CHARACTER
+    item
     | expression OPERATOR expression
     | '(' expression ')'
     | '[' listItem ']'
     | '[]'
 ;
 
-
 listItem:
     listItem ',' listItem
-    | NUMBER
+    | item
+;
+
+if:
+    'if' condition ':' ('\t' statement)+ elif? ('else:' ('\t' statement)+)?
+;
+
+elif:
+    'TODO'
+;
+
+condition:
+    condition 'and' condition
+    | condition 'or' condition
+    | item COMPARATOR item
+;
+
+item:
+    NUMBER
     | ID
     | BOOLEAN
     | STRING
@@ -68,7 +82,16 @@ OPERATOR:
     | '%'
 ;
 
+COMPARATOR:
+    '=='
+    | '<'
+    | '>'
+    | '<='
+    | '>='
+    | '!='
+;
+
 // whitespace
 WS:
-    [ \t\r\n]+ -> skip
+    [ \r\n]+ -> skip
 ;
