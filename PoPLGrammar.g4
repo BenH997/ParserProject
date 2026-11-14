@@ -7,7 +7,7 @@ start:
 
 statement:
     ID EVALUATION expression
-    | if
+    | ifStatement
 ;
 
 expression:
@@ -23,18 +23,19 @@ listItem:
     | item
 ;
 
-if:
-    'if' condition ':' ('\t' statement)+ elif? ('else:' ('\t' statement)+)?
+ifStatement: 
+    'if' condition ':' suite ('elif' condition ':' suite)* ('else' ':' suite)?
 ;
 
-elif:
-    'TODO'
+suite: '\n' '\t' statement+
 ;
+
 
 condition:
     condition 'and' condition
     | condition 'or' condition
     | item COMPARATOR item
+    | '(' condition ')'
 ;
 
 item:
