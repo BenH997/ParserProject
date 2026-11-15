@@ -24,17 +24,15 @@ listItem:
 ;
 
 if:
-    'if' condition ':' ('\t' statement)+ elif? ('else:' ('\t' statement)+)?
-;
-
-elif:
-    'TODO'
+    'if' condition ':' ('\t' statement)+ ('elif' condition ':' ('\t' statement)+)* ('else:' ('\t' statement)+)?
 ;
 
 condition:
     condition 'and' condition
     | condition 'or' condition
-    | item COMPARATOR item
+    | item (COMPARATOR item)?
+    | '(' condition ')'
+    | 'not' condition
 ;
 
 item:
