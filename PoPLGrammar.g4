@@ -6,8 +6,10 @@ start:
 ;
 
 statement:
-    ID EVALUATION expression
-    | if
+    ID EVALUATION expression '\n'
+    | ifStatement
+    | whileLoop
+    | '\n'
 ;
 
 expression:
@@ -23,8 +25,15 @@ listItem:
     | item
 ;
 
-if:
-    'if' condition ':' ('\t' statement)+ ('elif' condition ':' ('\t' statement)+)* ('else:' ('\t' statement)+)?
+ifStatement:
+    'if' condition ':\n' ('\t' statement)+ ('elif' condition ':\n' suite)* ('else:\n' suite)?
+;
+
+suite: ('\t' statement)+
+;
+
+whileLoop:
+    'while' condition ':\n' ('\t' statement)+ 
 ;
 
 condition:
@@ -89,7 +98,16 @@ COMPARATOR:
     | '!='
 ;
 
+// skip comments
+LINE_COMMENT:
+    '#' .*? '\n' -> skip
+;
+
+MULTI_LINE:
+    '\'\'\'' .*? '\'\'\'' -> skip
+;
+
 // whitespace
 WS:
-    [ \r\n]+ -> skip
+    [ \r]+ -> skip
 ;
