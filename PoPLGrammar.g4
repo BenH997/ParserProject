@@ -1,34 +1,66 @@
 grammar PoPLGrammar;
 
 start: 
-    statment+
+    statement+
     EOF
 ;
 
-statment:
-    ID EVALUATION expression
+statement:
+    ID EVALUATION expression NEWLINE*
+    | ifStatement
+    | whileLoop
+    | forLoop
+    | NEWLINE
 ;
 
 expression:
-    NUMBER
-    | ID
-    | BOOLEAN
-    | STRING
-    | CHARACTER
+    item
     | expression OPERATOR expression
     | '(' expression ')'
     | '[' listItem ']'
     | '[]'
 ;
 
-
 listItem:
     listItem ',' listItem
-    | NUMBER
-    | ID
+    | item
+;
+
+ifStatement:
+    'if' condition ':' NEWLINE suite ('elif' condition ':' NEWLINE suite)* ('else' ':' NEWLINE suite)?
+;
+
+suite: 
+    (TAB+ statement)+ TAB*
+;
+
+whileLoop:
+    'while' condition ':' NEWLINE suite
+;
+
+forLoop:
+    'for' ID 'in' expression ':' NEWLINE suite
+;
+
+condition:
+    condition 'and' condition
+    | condition 'or' condition
+    | item (COMPARATOR item)?
+    | '(' condition ')'
+    | 'not' condition
+    | item 'in' expression
+;
+
+item:
+    NUMBER
+    | ID ('(' argumentList? ')')?
     | BOOLEAN
     | STRING
     | CHARACTER
+;
+
+argumentList:
+    expression (',' expression)*
 ;
 
 BOOLEAN:
@@ -68,7 +100,32 @@ OPERATOR:
     | '%'
 ;
 
+COMPARATOR:
+    '=='
+    | '<'
+    | '>'
+    | '<='
+    | '>='
+    | '!='
+;
+
+LINE_COMMENT:
+    '#' ~[\r\n]* -> skip
+;
+
+MULTI_LINE:
+    '\'\'\'' .*? '\'\'\'' -> skip
+;
+
+NEWLINE:
+    '\r'? '\n'
+;
+
+TAB:
+    '\t'
+;
+
 // whitespace
 WS:
-    [ \t\r\n]+ -> skip
+    [ ]+ -> skip
 ;
