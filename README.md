@@ -1,22 +1,110 @@
 # PoPL1
 
-### My Understanding of the Assignment:
-Youre building a program that takes a source file containing Python-like code and determines whether that code follows the grammar rules we make
+### About the Assignment:
+Program that takes a source file containing Python-like code and determines whether given code follows the grammar rules we 
 *JUST TO CHECK THE STATMENTS ARE VALID*
+
+
+Possible Grammar to parse:
+```
+assign1 = "20"
+assign2 = 123
+assign3 = 1.23
+assign4 = assign1
+
+arith_op1 = 1 + 2
+arith_op2 = 13 - 3
+arith_op3 = 10 / arith_op1
+# Deliverable 1
+arith_op4 = 4.2 * 10
+arith_op5 = arith_op1 % arith_op2
+
+arith_op1 += arith_op2
+arith_op2 -= arith_op3
+arith_op3 *= arith_op4
+arith_op4 /= arith_op5
+
+array1 = [1, 2, 3, 4, 5]
+array2 = ['a', 'b', 'c']
+array3 = [1.6, 2.7, 3.8, 4.9, 5.0]
+
+var1 = 10
+var2 = var1/2 + 5
+var3 = var2 % 2
+var4 = 1
+
+flag = True
+
+assign1 = ""
+
+# Deliverable 2
+
+if var1 > var2:
+    arith_op1 = 1 + 2
+    assign1 = "text data"
+if var1 <= var2 and var3 == var4:
+    arith_op1 = 1 + 2
+    assign1 = "text data"
+else:
+    arith_op4 = 4.2 * 10
+    arith_op3 *= arith_op4
+
+data = 0
+
+if var1 != var2 or var3 >= var4:
+    flag = True
+elif (not flag) and var3 > 10:
+    flag = False
+else:
+    data = -1
+
+# Deliverable 3
+## comment test 1
+'''
+comment test 2
+adding more comments
+and more...
+'''
+while data > 0 or data != 0:
+data = data - 1
+if True:
+a = "This is the weirdest code I have ever written"
+for data in array1:
+if data < 0:
+while(data != 0):
+b = "This code doesn't make any sense"
+data = data + 1
+elif data > 0:
+while(data != 0):
+c = "I feel like I have no purpose..."
+data = data - 1
+for i in range(0,5):
+data = data * 2
+data = data - 1
+''' I need help, this code shouldn't even exist '''
+while True:
+data = 30
+data = data - 1
+
+
+```
 
 ## Reloading the ANTLR Lexer's and Generating Lexer and Parser files
 ```
 antlr4 -Dlanguage=Python3 PoPLGrammar.g4
 ```
 
-# NOTES TO TEAM:
-- I could not for the life of me figure out how to get the Expression to not throw this error
-`error(119): PoPLGrammar.g4::: The following sets of rules are mutually left-recursive [Expression]`
-    - Fixed: Had to do with naming conventions, Expression, as well as Statement and Evaluation, were being read as lexer rules and not parser rules because they were capitalized
-- Added WS rule to skip whitespace between tokens rather than count is as an error
-- Filled in some more grammar rules for evaluation and expression
-- I didn't how how to add lists or anything
-- I don't know what to do with the actual python code thats running this parser
-    - I used Antlr Lab to test the grammar. I copied the grammar into the Parser tab, top right, and removed everything from the Lexer tab, next to Parser tab, then I pasted everything from the python file into the input, or just parts at a time. This is also where we can get our parse tree.
-    - IMPORTANT: Next to the run button there is a start rule, change it to our grammar's start rule: start. This might be obvious but it took me an annoying amount of time to realize this
-    - IMPORTANT: Use HTTP not HTTPS in the URL, http://lab.antlr.org/
+# Features:
+- Arithmetic operators (+, -, *, /, %,)
+- Assignment operators (=, +=, -=, *=, /=)
+- if/elif/else blocks
+- Conditional statements (<, <=, >, >=, ==, !=, and, or, not)
+- while and for loops
+- Nested structures
+- Support for comments
+
+
+
+
+
+
