@@ -6,10 +6,11 @@ start:
 ;
 
 statement:
-    ID EVALUATION expression '\n'
+    ID EVALUATION expression NEWLINE*
     | ifStatement
     | whileLoop
-    | '\n'
+    | forloop
+    | NEWLINE
 ;
 
 expression:
@@ -26,14 +27,19 @@ listItem:
 ;
 
 ifStatement:
-    'if' condition ':\n' ('\t' statement)+ ('elif' condition ':\n' suite)* ('else:\n' suite)?
+    'if' condition ':' NEWLINE suite ('elif' condition ':' NEWLINE suite)* ('else' ':' NEWLINE suite)?
 ;
 
-suite: ('\t' statement)+
+suite: 
+    (TAB+ statement)+ TAB*
 ;
 
 whileLoop:
-    'while' condition ':\n' ('\t' statement)+ 
+    'while' condition ':' NEWLINE suite
+;
+
+forloop:
+    'for' condition ':' NEWLINE suite
 ;
 
 condition:
@@ -42,14 +48,19 @@ condition:
     | item (COMPARATOR item)?
     | '(' condition ')'
     | 'not' condition
+    | item 'in' expression
 ;
 
 item:
     NUMBER
-    | ID
+    | ID ('(' argumentList? ')')?
     | BOOLEAN
     | STRING
     | CHARACTER
+;
+
+argumentList:
+    expression (',' expression)*
 ;
 
 BOOLEAN:
@@ -100,14 +111,22 @@ COMPARATOR:
 
 // skip comments
 LINE_COMMENT:
-    '#' .*? '\n' -> skip
+    '#' .*? NEWLINE -> skip
 ;
 
 MULTI_LINE:
     '\'\'\'' .*? '\'\'\'' -> skip
 ;
 
+NEWLINE:
+    '\r'? '\n'
+;
+
+TAB:
+    '\t'
+;
+
 // whitespace
 WS:
-    [ \r]+ -> skip
+    [ ]+ -> skip
 ;
