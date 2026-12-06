@@ -9,7 +9,7 @@ statement:
     ID EVALUATION expression NEWLINE*
     | ifStatement
     | whileLoop
-    | forloop
+    | forLoop
     | NEWLINE
 ;
 
@@ -38,8 +38,8 @@ whileLoop:
     'while' condition ':' NEWLINE suite
 ;
 
-forloop:
-    'for' condition ':' NEWLINE suite
+forLoop:
+    'for' ID 'in' expression ':' NEWLINE suite
 ;
 
 condition:
@@ -109,9 +109,8 @@ COMPARATOR:
     | '!='
 ;
 
-// skip comments
 LINE_COMMENT:
-    '#' .*? NEWLINE -> skip
+    '#' ~[\r\n]* -> skip
 ;
 
 MULTI_LINE:
