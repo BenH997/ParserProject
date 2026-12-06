@@ -4,8 +4,42 @@
 Program that takes a source file containing Python-like code and determines whether given code follows the grammar rules we 
 *JUST TO CHECK THE STATMENTS ARE VALID*
 
+## About the Grammar 
+`PoPLGrammar`
 
-Possible Grammar to parse:
+Starting Varaible: *start*
+```
+start: 
+    statement+
+    EOF
+;
+```
+
+Variables are required to start with a non numerical character
+
+Supported datatypes:
+- Numbers
+- Variables
+- Booleans
+- Strings
+- Characters
+
+While Loops, Conditionals, and other branching control structures all require indentation
+
+
+We can have any number of statments that could take any of the following forms
+
+# Features:
+- Arithmetic operators (+, -, *, /, %,)
+- Assignment operators (=, +=, -=, *=, /=)
+- if/elif/else blocks
+- Conditional statements (<, <=, >, >=, ==, !=, and, or, not)
+- while and for loops
+- Nested structures
+- Support for comments
+
+
+## Possible Grammar to parse:
 ```
 assign1 = "20"
 assign2 = 123
@@ -66,21 +100,24 @@ adding more comments
 and more...
 '''
 while data > 0 or data != 0:
-data = data - 1
-if True:
-a = "This is the weirdest code I have ever written"
+    data = data - 1
+    if True:
+        a = "This is the weirdest code I have ever written"
+
 for data in array1:
-if data < 0:
-while(data != 0):
-b = "This code doesn't make any sense"
-data = data + 1
-elif data > 0:
-while(data != 0):
-c = "I feel like I have no purpose..."
-data = data - 1
+    if data < 0:
+        while(data != 0):
+            b = "This code doesn't make any sense"
+            data = data + 1
+    elif data > 0:
+        while(data != 0):
+            c = "I feel like I have no purpose..."
+            data = data - 1
+
 for i in range(0,5):
-data = data * 2
-data = data - 1
+    data = data * 2
+    data = data - 1
+
 ''' I need help, this code shouldn't even exist '''
 while True:
 data = 30
@@ -93,15 +130,6 @@ data = data - 1
 ```
 antlr4 -Dlanguage=Python3 PoPLGrammar.g4
 ```
-
-# Features:
-- Arithmetic operators (+, -, *, /, %,)
-- Assignment operators (=, +=, -=, *=, /=)
-- if/elif/else blocks
-- Conditional statements (<, <=, >, >=, ==, !=, and, or, not)
-- while and for loops
-- Nested structures
-- Support for comments
 
 
 
