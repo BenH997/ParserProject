@@ -56,7 +56,6 @@ item:
     | ID ('(' argumentList? ')')?
     | BOOLEAN
     | STRING
-    | CHARACTER
 ;
 
 argumentList:
